@@ -4,14 +4,15 @@ import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.ObjectReader;
-import com.fasterxml.jackson.databind.ObjectWriter;
-import com.fasterxml.jackson.databind.SerializationFeature;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.NonNull;
 import lombok.extern.slf4j.Slf4j;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectReader;
+import tools.jackson.databind.ObjectWriter;
+import tools.jackson.databind.SerializationFeature;
+import tools.jackson.databind.json.JsonMapper;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -43,7 +44,7 @@ public class Configuration{
 			try(final var fis = Files.newBufferedReader(path)){
 				return Optional.ofNullable(objectReader.readValue(fis));
 			}
-			catch(final IOException e){
+			catch(final IOException | JacksonException e){
 				log.error("Failed to read settings in {}", path, e);
 			}
 		}
@@ -56,20 +57,20 @@ public class Configuration{
 			objectWriter.writeValue(path.toFile(), configuration);
 			log.info("Wrote settings to {}", path);
 		}
-		catch(final IOException e){
+		catch(final JacksonException e){
 			log.error("Failed to write settings to {}", path, e);
 		}
 	}
 	
 	static{
-		final var mapper = new ObjectMapper();
-		mapper.setVisibility(mapper.getSerializationConfig()
-				.getDefaultVisibilityChecker()
-				.withFieldVisibility(JsonAutoDetect.Visibility.ANY)
-				.withGetterVisibility(JsonAutoDetect.Visibility.NONE)
-				.withSetterVisibility(JsonAutoDetect.Visibility.NONE)
-				.withCreatorVisibility(JsonAutoDetect.Visibility.NONE));
-		mapper.enable(SerializationFeature.INDENT_OUTPUT);
+		final var mapper = JsonMapper.builder()
+				.changeDefaultVisibility(v -> v
+						.withFieldVisibility(JsonAutoDetect.Visibility.ANY)
+						.withGetterVisibility(JsonAutoDetect.Visibility.NONE)
+						.withSetterVisibility(JsonAutoDetect.Visibility.NONE)
+						.withCreatorVisibility(JsonAutoDetect.Visibility.NONE))
+				.enable(SerializationFeature.INDENT_OUTPUT)
+				.build();
 		objectReader = mapper.readerFor(Configuration.class);
 		objectWriter = mapper.writerFor(Configuration.class);
 	}

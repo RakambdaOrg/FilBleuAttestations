@@ -2,7 +2,7 @@
 slf4j-version = "2.0.20"
 log4j2-version = "2.26.1"
 picocli-version = "4.7.7"
-jackson-version = "2.23.0"
+jackson-version = "3.3.1"
 jakarta-mail-version = "2.0.2"
 selenide-version = "7.19.3"
 jspecify-version = "1.0.1"
@@ -17,10 +17,10 @@ log4j2Bom = { group = "org.apache.logging.log4j", name = "log4j-bom", version.re
 log4j2-core = { group = "org.apache.logging.log4j", name = "log4j-core" }
 log4j2-slf4j = { group = "org.apache.logging.log4j", name = "log4j-slf4j2-impl" }
 picocli = { group = "info.picocli", name = "picocli", version.ref = "picocli-version" }
-jacksonBom = { group = "com.fasterxml.jackson", name = "jackson-bom", version.ref = "jackson-version"}
-jackson-core = { group = "com.fasterxml.jackson.core", name = "jackson-core" }
+jacksonBom = { group = "tools.jackson", name = "jackson-bom", version.ref = "jackson-version"}
+jackson-core = { group = "tools.jackson.core", name = "jackson-core" }
 jackson-annotations = { group = "com.fasterxml.jackson.core", name = "jackson-annotations" }
-jackson-databind = { group = "com.fasterxml.jackson.core", name = "jackson-databind" }
+jackson-databind = { group = "tools.jackson.core", name = "jackson-databind" }
 jakartaMail = { group = "com.sun.mail", name = "jakarta.mail", version.ref = "jakarta-mail-version" }
 selenide = { group = "com.codeborne", name = "selenide", version.ref = "selenide-version" }
 jSpecify = { group = "org.jspecify", name = "jspecify", version.ref = "jspecify-version" }
